@@ -1,0 +1,119 @@
+<mat-toolbar color="primary">
+  <span>Verified Redressal Gate - Public Dashboard</span>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <!-- 📢 Collector Message -->
+  <mat-card *ngIf="collectorMessage" class="alert-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>campaign</mat-icon>
+      <mat-card-title>📢 Message from Collector</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ collectorMessage }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 📝 File Complaint -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>File a New Complaint</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="complaintForm" >
+       <!-- Subject -->
+<mat-form-field class="full-width">
+  <mat-label>Subject</mat-label>
+  <input matInput formControlName="subject" required />
+</mat-form-field>
+
+<!-- Description -->
+<mat-form-field class="full-width">
+  <mat-label>Description</mat-label>
+  <textarea matInput formControlName="description" rows="3" required></textarea>
+</mat-form-field>
+
+<!-- File Upload — NO mat-form-field! -->
+<div class="file-upload-group">
+  <label class="file-label">Attach Photo/Video (Optional)</label>
+  <div class="file-input-wrapper">
+    <input
+      #fileInput
+      type="file"
+      accept="image/*,video/*"
+      (change)="onFileChange($event)"
+      hidden />
+
+    <button mat-stroked-button (click)="fileInput.click()" class="file-button">
+      <mat-icon>attach_file</mat-icon>
+      {{ selectedFileName || 'Choose File' }}
+    </button>
+  </div>
+</div>
+        <!-- Location Input (Simplified for School Project) -->
+        <div class="location-inputs">
+          <mat-form-field>
+            <mat-label>Latitude</mat-label>
+            <input matInput formControlName="lat" type="number" step="0.0001" required />
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="lng" type="number" step="0.0001" required />
+          </mat-form-field>
+        </div>
+
+        <!-- 🗺️ Map Placeholder (Optional: Add Google Maps later) -->
+        <div class="map-placeholder" (click)="onMapClick($event)">
+          <p>📍 Click map to set location (Demo: enter lat/lng above)</p>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" 
+        (click)="onSubmitComplaint()"
+        [disabled]="complaintForm.invalid">
+          Submit Complaint
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 📋 My Complaints -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>My Complaints ({{ complaints.length }})</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngFor="let c of complaints" class="complaint-item">
+        <h3>{{ c.subject }}</h3>
+        <p><strong>Status:</strong> <span [class.status-done]="c.status === 'Done'">{{ c.status }}</span></p>
+        <p><strong>Submitted:</strong> {{ c.submittedAt | date }}</p>
+        <p><strong>Location:</strong> {{ c.lat }}, {{ c.lng }}</p>
+
+        <div class="actions">
+          <button mat-button *ngIf="c.status === 'Done' && c.isSatisfied !== false" (click)="reFileComplaint(c)">
+            <mat-icon>refresh</mat-icon> Re-file if unsatisfied
+          </button>
+          <button mat-button *ngIf="c.status !== 'Done'" disabled>
+            <mat-icon>pending</mat-icon> Work in progress
+          </button>
+        </div>
+        <mat-divider></mat-divider>
+      </div>
+
+      <p *ngIf="complaints.length === 0">No complaints filed yet.</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 📘 Schemes -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Available Schemes</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ul>
+        <li>💧 Clean Water Access Scheme (Deadline: Dec 31, 2025)</li>
+        <li>♻️ Waste Management Incentive</li>
+        <li>🛣️ Road Repair Initiative</li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+</div>

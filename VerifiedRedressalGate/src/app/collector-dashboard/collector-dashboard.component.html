@@ -1,0 +1,73 @@
+<mat-toolbar color="primary">
+  <span>Collector Dashboard</span>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <!-- 📣 Public Alert Form -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Send Public Alert</mat-card-title>
+      <mat-card-subtitle>Notify citizens about schemes or updates</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="alertForm" (ngSubmit)="sendAlert()">
+        <mat-form-field class="full-width">
+          <mat-label>Alert Message</mat-label>
+          <textarea matInput formControlName="message" rows="2" required></textarea>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="alertForm.invalid">
+          <mat-icon>campaign</mat-icon> Broadcast Alert
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 🚩 Red-Flagged Complaints -->
+  <mat-card *ngIf="redFlaggedComplaints.length > 0" class="red-flag-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>warning</mat-icon>
+      <mat-card-title>⚠️ Overdue Complaints ({{ redFlaggedComplaints.length }})</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>These complaints require immediate attention!</p>
+      <div *ngFor="let c of redFlaggedComplaints; trackBy: trackByFn" class="complaint-row">
+        <strong>{{ c.id }}:</strong> {{ c.subject }}  
+        <span class="status-overdue">Last updated: {{ c.lastUpdated | date }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 📊 Performance Reports -->
+  <div class="report-grid">
+    <!-- Panchayat Report -->
+    <mat-card>
+      <mat-card-header>
+        <mat-icon mat-card-avatar>group</mat-icon>
+        <mat-card-title>Panchayat Performance</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ul>
+          <li>Total Complaints Handled: <strong>{{ panchayatReport.totalComplaints }}</strong></li>
+          <li>Verified & Closed: <strong>{{ panchayatReport.verifiedComplaints }}</strong></li>
+          <li>Pending Verification: <strong>{{ panchayatReport.pendingVerification }}</strong></li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Admin Report -->
+    <mat-card>
+      <mat-card-header>
+        <mat-icon mat-card-avatar>engineering</mat-icon>
+        <mat-card-title>Admin Performance</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ul>
+          <li>Total Assigned: <strong>{{ adminReport.totalAssigned }}</strong></li>
+          <li>Completed: <strong>{{ adminReport.completed }}</strong></li>
+          <li>Overdue (Red-Flagged): <strong class="text-danger">{{ adminReport.overdue }}</strong></li>
+          <li>In Progress: <strong>{{ adminReport.inProgress }}</strong></li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "C001",
+    "subject": "Broken Street Light",
+    "description": "Near temple junction",
+    "mediaUrl": "assets/uploads/light.jpg",
+    "location": { "lat": 12.9716, "lng": 77.5946 },
+    "status": "Under Process",
+    "submittedAt": "2025-11-10T10:00:00Z",
+    "lastUpdated": "2025-11-20T14:30:00Z"
+  },
+  {
+    "id": "C002",
+    "subject": "Broken Water Supply",
+    "description": "Near railway junction",
+    "mediaUrl": "assets/uploads/light.jpg",
+    "location": { "lat": 12.9716, "lng": 77.5946 },
+    "status": "Under Process",
+    "submittedAt": "2025-10-10T10:00:00Z",
+    "lastUpdated": "2025-10-20T14:30:00Z"
+  }
+]

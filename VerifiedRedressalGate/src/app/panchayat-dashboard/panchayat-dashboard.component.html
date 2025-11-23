@@ -1,0 +1,54 @@
+<mat-toolbar color="primary">
+  <span>Panchayat Dashboard</span>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Complaints to Review ({{ complaints.length }})</mat-card-title>
+      <mat-card-subtitle>Forward to Admin or Verify Completion</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngFor="let c of complaints" class="complaint-item">
+        <h3>{{ c.subject }}</h3>
+        <p><strong>Description:</strong> {{ c.description }}</p>
+        <p><strong>Location:</strong> {{ c.location.lat | number:'1.4-4' }}, {{ c.location.lng | number:'1.4-4' }}</p>
+        <p><strong>Submitted:</strong> {{ c.submittedAt | date:'short' }}</p>
+
+        <p><strong>Status:</strong>
+          <span [class]="getStatusClass(c.status)">{{ c.status }}</span>
+        </p>
+
+        <div class="actions">
+          <!-- Forward to Admin (only if Registered) -->
+          <button
+            mat-raised-button
+            color="primary"
+            *ngIf="c.status === 'Registered'"
+            (click)="forwardToAdmin(c)">
+            <mat-icon>forward</mat-icon> Forward to Admin
+          </button>
+
+          <!-- Verify Completion (only if Admin marked Done) -->
+          <button
+            mat-raised-button
+            color="accent"
+            *ngIf="c.status === 'Done'"
+            (click)="verifyCompletion(c)">
+            <mat-icon>check_circle</mat-icon> Verify Completion (Live)
+          </button>
+
+          <!-- Already Verified -->
+          <span *ngIf="c.panchayatVerified" class="verified-badge">
+            <mat-icon>verified</mat-icon> Verified
+          </span>
+        </div>
+
+        <mat-divider class="divider"></mat-divider>
+      </div>
+
+      <p *ngIf="complaints.length === 0">No complaints found.</p>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,51 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Welcome to Verified Redressal Gate</mat-card-title>
+      <mat-card-subtitle>Public Login</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username (Gmail)</mat-label>
+          <input matInput formControlName="username" placeholder="e.g., public123" />
+          <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
+            Username is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Enter password" />
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="loginForm.invalid"
+          class="full-width login-button"
+        >
+          Login
+        </button>
+      </form>
+
+      <div class="demo-credentials" *ngIf="showDemoHint">
+        <mat-divider class="demo-divider"></mat-divider>
+        <p class="demo-text">
+          <strong>Demo Credentials:</strong><br />
+          Username: <code>public123</code><br />
+          Password: <code>pass123</code>
+        </p>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <small class="info-text">This login is only for public users (for school project demo).</small>
+    </mat-card-actions>
+  </mat-card>
+</div>

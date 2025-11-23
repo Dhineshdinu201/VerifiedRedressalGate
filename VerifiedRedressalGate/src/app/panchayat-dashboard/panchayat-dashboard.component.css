@@ -1,0 +1,40 @@
+/* panchayat-dashboard.component.css */
+.dashboard-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.complaint-item {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.status-registered {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+.status-forwarded {
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.status-done, .verified-badge {
+  color: #388e3c;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider {
+  margin-top: 16px;
+}

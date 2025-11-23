@@ -1,0 +1,48 @@
+/* public-dashboard.component.css */
+.dashboard-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.alert-card {
+  margin-bottom: 24px;
+  background-color: #e8f5e9;
+}
+
+.location-inputs {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.location-inputs mat-form-field {
+  flex: 1;
+}
+
+.map-placeholder {
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  margin: 16px 0;
+  cursor: pointer;
+}
+
+.complaint-item {
+  margin-bottom: 20px;
+}
+
+.status-done {
+  color: green;
+  font-weight: bold;
+}
+
+.actions {
+  margin-top: 8px;
+}

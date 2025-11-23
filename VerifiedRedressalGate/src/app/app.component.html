@@ -1,0 +1,37 @@
+<!-- Top toolbar -->
+<mat-toolbar color="primary" class="toolbar">
+  <span class="app-title">Verified Redressal Gate</span>
+
+  <!-- Navigation tabs (only shown when logged in) -->
+  <div class="tabs-container" *ngIf="isLoggedIn()">
+    <a mat-button routerLink="/public" routerLinkActive="active-tab" class="nav-tab">
+      Public
+    </a>
+    <a mat-button routerLink="/panchayat" routerLinkActive="active-tab" class="nav-tab">
+      Panchayat
+    </a>
+    <a mat-button routerLink="/admin" routerLinkActive="active-tab" class="nav-tab">
+      Admin
+    </a>
+    <a mat-button routerLink="/collector" routerLinkActive="active-tab" class="nav-tab">
+      Collector
+    </a>
+
+    <!-- Logout button on the right -->
+    <button mat-button class="logout-button" (click)="logout()" color="warn">
+      Logout
+    </button>
+  </div>
+</mat-toolbar>
+
+<!-- Main content area -->
+<div class="main-container" *ngIf="isLoggedIn(); else showLogin">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- If not logged in, show login page -->
+<ng-template #showLogin>
+  <div class="login-redirect">
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>

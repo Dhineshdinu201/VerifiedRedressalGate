@@ -1,0 +1,80 @@
+<mat-toolbar color="primary">
+  <span>Admin Dashboard</span>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <!-- 📣 Red-Flagged Complaints -->
+  <mat-card *ngIf="hasRedFlaggedComplaints" class="red-flag-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>warning</mat-icon>
+      <mat-card-title>⚠️ Red-Flagged Complaints (Overdue)</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>These complaints haven't been updated in 15+ days.</p>
+      <ul>
+        <li *ngFor="let c of complaints | slice:0:3; trackBy: trackByFn">
+          <span *ngIf="isRedFlagged(c)">
+            {{ c.id }}: {{ c.subject }} (Last updated: {{ c.lastUpdated | date }})
+          </span>
+        </li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 📋 All Complaints -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Complaints to Manage ({{ complaints.length }})</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngFor="let c of complaints" class="complaint-item" [class.red-flag]="isRedFlagged(c)">
+        <h3>{{ c.id }}: {{ c.subject }}</h3>
+        <p><strong>Description:</strong> {{ c.description }}</p>
+        <p><strong>Location:</strong> {{ c.location.lat | number:'1.4-4' }}, {{ c.location.lng | number:'1.4-4' }}</p>
+        <p><strong>Submitted:</strong> {{ c.submittedAt | date:'short' }}</p>
+        <p><strong>Last Updated:</strong> {{ c.lastUpdated | date:'short' }}</p>
+
+        <p><strong>Current Status:</strong>
+          <span [class.status-done]="c.status === 'Done'">
+            {{ c.status }}
+          </span>
+        </p>
+
+        <div class="actions">
+          <button
+            mat-raised-button
+            color="primary"
+            *ngIf="c.status !== 'Done'"
+            (click)="updateStatus(c)"
+            [disabled]="!getNextStatus(c.status)">
+            <mat-icon>navigate_next</mat-icon>
+            Move to "{{ getNextStatus(c.status) || 'Done' }}"
+          </button>
+
+          <span *ngIf="c.status === 'Done'" class="status-done-badge">
+            <mat-icon>check_circle</mat-icon> Completed
+          </span>
+        </div>
+
+        <mat-divider class="divider"></mat-divider>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 📢 Schemes Section -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Public Schemes</mat-card-title>
+      <mat-card-subtitle>Manage welfare programs</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <ul>
+        <li>💧 Clean Water Access Scheme (Active)</li>
+        <li>♻️ Waste Management Incentive (Pending)</li>
+      </ul>
+      <button mat-raised-button color="accent" (click)="addScheme()">
+        <mat-icon>add</mat-icon> Add New Scheme
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>
